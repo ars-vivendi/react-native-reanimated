@@ -5,8 +5,9 @@
  */
 
 import type { StyleProp, ViewStyle, TextStyle, ImageStyle } from 'react-native';
+import type { EntryExitAnimationFunction } from '../commonTypes';
 import type { CSSEasingFunction } from '../context/types';
-import type { BaseAnimationBuilder, EntryExitAnimationFunction, Keyframe } from '../layoutReanimation';
+import type { BaseAnimationBuilder, Keyframe } from '../layoutReanimation';
 import type { LayoutAnimationStaticContext } from '../createAnimatedComponent/commonTypes';
 
 /**

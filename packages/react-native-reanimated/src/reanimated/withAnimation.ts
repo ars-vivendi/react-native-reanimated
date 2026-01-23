@@ -5,6 +5,12 @@ import type { CSSEasingFunction } from '../context/types';
 import { ReanimatedModule } from '../ReanimatedModule';
 import type { AnimationConfig, NormalizedAnimationConfig } from './types';
 
+// Global type declaration for UI thread animation config
+declare global {
+  // eslint-disable-next-line no-var
+  var _reanimatedAnimationConfig: NormalizedAnimationConfig | null;
+}
+
 // Import runOnUISync - only used on native (guarded by SHOULD_BE_USE_WEB checks)
 // On web, this import may be tree-shaken or the call is simply never executed
 let runOnUISync: ((fn: () => void) => void) | undefined;

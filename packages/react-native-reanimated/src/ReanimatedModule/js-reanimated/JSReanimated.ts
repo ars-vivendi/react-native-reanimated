@@ -26,7 +26,9 @@ import type {
   CSSAnimationUpdates,
   CSSTransitionConfig,
   NormalizedCSSAnimationKeyframesConfig,
+  NormalizedCSSTransitionConfig,
 } from '../../css/native';
+import type { NormalizedAnimationConfig } from '../../reanimated/types';
 import { assertWorkletsVersion } from '../../platform-specific/workletsVersion';
 import type { IReanimatedModule } from '../reanimatedModuleProxy';
 import type { WebSensor } from './WebSensor';
@@ -337,6 +339,39 @@ class JSReanimated implements IReanimatedModule {
     throw new ReanimatedError(
       '`getSettledUpdates` is not available in JSReanimated.'
     );
+  }
+
+  // ===========================================================================
+  // FORK: Global Animation Frame API (Essential for withAnimation())
+  // ===========================================================================
+
+  registerCSSTransition(
+    _shadowNodeWrapper: ShadowNodeWrapper,
+    _transitionConfig: NormalizedCSSTransitionConfig
+  ): void {
+    // Web: Registration is handled by WebManager
+    // No-op here as web uses CSS transitions directly
+  }
+
+  updateCSSTransition(
+    _viewTag: number,
+    _settingsUpdates: Partial<NormalizedCSSTransitionConfig>
+  ): void {
+    // Web: Updates are handled by WebManager
+  }
+
+  beginAnimationFrame(config: NormalizedAnimationConfig): void {
+    // Import dynamically to avoid bundling issues on native
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { WebManager } = require('../../reanimated/web');
+    WebManager.beginAnimationFrame(config);
+  }
+
+  endAnimationFrame(): void {
+    // Import dynamically to avoid bundling issues on native
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { WebManager } = require('../../reanimated/web');
+    WebManager.endAnimationFrame();
   }
 }
 

@@ -26,7 +26,9 @@ import type {
   CSSAnimationUpdates,
   CSSTransitionConfig,
   NormalizedCSSAnimationKeyframesConfig,
+  NormalizedCSSTransitionConfig,
 } from '../css/native';
+import type { NormalizedAnimationConfig } from '../reanimated/types';
 import { getShadowNodeWrapperFromRef } from '../fabricUtils';
 import { checkCppVersion } from '../platform-specific/checkCppVersion';
 import { jsVersion } from '../platform-specific/jsVersion';
@@ -246,6 +248,35 @@ See https://docs.swmansion.com/react-native-reanimated/docs/guides/troubleshooti
   getSettledUpdates(): SettledUpdate[] {
     return this.#reanimatedModuleProxy.getSettledUpdates();
   }
+
+  // ===========================================================================
+  // FORK: Global Animation Frame API (Essential for withAnimation())
+  // ===========================================================================
+
+  registerCSSTransition(
+    shadowNodeWrapper: ShadowNodeWrapper,
+    transitionConfig: NormalizedCSSTransitionConfig
+  ) {
+    this.#reanimatedModuleProxy.registerCSSTransition(
+      shadowNodeWrapper,
+      transitionConfig
+    );
+  }
+
+  updateCSSTransition(
+    viewTag: number,
+    settingsUpdates: Partial<NormalizedCSSTransitionConfig>
+  ) {
+    this.#reanimatedModuleProxy.updateCSSTransition(viewTag, settingsUpdates);
+  }
+
+  beginAnimationFrame(config: NormalizedAnimationConfig) {
+    this.#reanimatedModuleProxy.beginAnimationFrame(config);
+  }
+
+  endAnimationFrame() {
+    this.#reanimatedModuleProxy.endAnimationFrame();
+  }
 }
 
 class DummyReanimatedModuleProxy implements ReanimatedModuleProxy {
@@ -288,4 +319,10 @@ class DummyReanimatedModuleProxy implements ReanimatedModuleProxy {
   getSettledUpdates(): SettledUpdate[] {
     return [];
   }
+
+  // FORK: Global Animation Frame API - dummy implementations
+  registerCSSTransition(): void {}
+  updateCSSTransition(): void {}
+  beginAnimationFrame(): void {}
+  endAnimationFrame(): void {}
 }
