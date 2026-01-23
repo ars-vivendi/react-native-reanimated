@@ -162,6 +162,44 @@ void TransitionProgressProvider::runProgressProviders(
   }
 }
 
+// Butter optimization: Direct global config overload - avoids temporary map creation
+void TransitionProgressProvider::runProgressProviders(
+    const double timestamp,
+    const ButterAnimationManager::GlobalAnimationConfig &globalConfig,
+    const PropertyNames &changedPropertyNames,
+    const std::unordered_set<std::string> &reversedPropertyNames) {
+  // All properties share the same settings from global config
+  const CSSTransitionPropertySettings uniformSettings{
+      .duration = globalConfig.duration,
+      .easingFunction = globalConfig.easingFunction,
+      .delay = globalConfig.delay,
+      .allowDiscrete = globalConfig.allowDiscrete};
+
+  for (const auto &propertyName : changedPropertyNames) {
+    const auto it = propertyProgressProviders_.find(propertyName);
+
+    if (it != propertyProgressProviders_.end()) {
+      const auto &progressProvider = it->second;
+      progressProvider->update(timestamp);
+
+      if (reversedPropertyNames.find(propertyName) != reversedPropertyNames.end() &&
+          progressProvider->getState() != TransitionProgressState::Finished) {
+        // Create reversing shortening progress provider for interrupted
+        // reversing transition
+        propertyProgressProviders_.insert_or_assign(
+            propertyName, createReversingShorteningProgressProvider(timestamp, uniformSettings, *progressProvider));
+        continue;
+      }
+    }
+
+    // Create progress provider with uniform global settings
+    propertyProgressProviders_.insert_or_assign(
+        propertyName,
+        std::make_shared<TransitionPropertyProgressProvider>(
+            timestamp, uniformSettings.duration, uniformSettings.delay, uniformSettings.easingFunction));
+  }
+}
+
 void TransitionProgressProvider::update(const double timestamp) {
   removedProperties_.clear();
 

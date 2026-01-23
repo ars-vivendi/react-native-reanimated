@@ -1,4 +1,13 @@
 'use strict';
+/**
+ * ============================================================================
+ * FORK MODIFICATION: CSS Transition Config Normalization (Butter Version)
+ * ============================================================================
+ * 
+ * Added getNormalizedCSSTransitionConfigUpdates for updateCSSTransition support.
+ * Modified to use 'all' instead of undefined for all-properties transition.
+ * ============================================================================
+ */
 import type { AnyRecord } from '../../../../common';
 import { convertPropertyToArray, ReanimatedError } from '../../../../common';
 import type {
@@ -129,12 +138,17 @@ export function normalizeCSSTransitionProperties(
     }
   }
 
+  // FORK: Return 'all' instead of undefined for butter's registerCSSTransition
   return {
     properties: allPropertiesTransition ? 'all' : specificProperties.reverse(),
     settings,
   };
 }
 
+/**
+ * FORK: Compare two transition configs and return the differences.
+ * Used by updateCSSTransition to only send changed config to native.
+ */
 export function getNormalizedCSSTransitionConfigUpdates(
   oldConfig: NormalizedCSSTransitionConfig,
   newConfig: NormalizedCSSTransitionConfig

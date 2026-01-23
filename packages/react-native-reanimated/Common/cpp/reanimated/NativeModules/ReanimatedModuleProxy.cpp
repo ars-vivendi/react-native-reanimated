@@ -1,4 +1,5 @@
 #include <jsi/jsi.h>
+#include <reanimated/Butter/ButterConfigParser.h>
 #include <reanimated/NativeModules/PropValueProcessor.h>
 #include <reanimated/NativeModules/ReanimatedModuleProxy.h>
 #include <reanimated/RuntimeDecorators/UIRuntimeDecorator.h>
@@ -63,6 +64,7 @@ ReanimatedModuleProxy::ReanimatedModuleProxy(
       cssAnimationKeyframesRegistry_(std::make_shared<CSSKeyframesRegistry>(viewStylesRepository_)),
       cssAnimationsRegistry_(std::make_shared<CSSAnimationsRegistry>()),
       cssTransitionsRegistry_(std::make_shared<CSSTransitionsRegistry>(staticPropsRegistry_, getAnimationTimestamp_)),
+      butterAnimationManager_(std::make_shared<ButterAnimationManager>()),
       synchronouslyUpdateUIPropsFunction_(platformDepMethodsHolder.synchronouslyUpdateUIPropsFunction),
 #ifdef ANDROID
       filterUnmountedTagsFunction_(platformDepMethodsHolder.filterUnmountedTagsFunction),
@@ -77,6 +79,9 @@ ReanimatedModuleProxy::ReanimatedModuleProxy(
   updatesRegistryManager_->addRegistry(cssTransitionsRegistry_);
   updatesRegistryManager_->addRegistry(animatedPropsRegistry_);
   updatesRegistryManager_->addRegistry(cssAnimationsRegistry_);
+
+  // Butter: Wire up the animation manager to transitions registry
+  cssTransitionsRegistry_->setButterAnimationManager(butterAnimationManager_);
 }
 
 void ReanimatedModuleProxy::init(const PlatformDepMethodsHolder &platformDepMethodsHolder) {
@@ -425,6 +430,7 @@ void ReanimatedModuleProxy::unregisterCSSAnimations(const jsi::Value &viewTag) {
   cssAnimationsRegistry_->remove(viewTag.asNumber());
 }
 
+// FORK: Butter uses register/update approach instead of run
 void ReanimatedModuleProxy::registerCSSTransition(
     jsi::Runtime &rt,
     const jsi::Value &shadowNodeWrapper,
@@ -441,6 +447,7 @@ void ReanimatedModuleProxy::registerCSSTransition(
   maybeRunCSSLoop();
 }
 
+// FORK: Update transition config for a registered view
 void ReanimatedModuleProxy::updateCSSTransition(
     jsi::Runtime &rt,
     const jsi::Value &viewTag,
@@ -1369,6 +1376,16 @@ jsi::Value ReanimatedModuleProxy::subscribeForKeyboardEvents(
 
 void ReanimatedModuleProxy::unsubscribeFromKeyboardEvents(jsi::Runtime &, const jsi::Value &listenerId) {
   unsubscribeFromKeyboardEventsFunction_(listenerId.asNumber());
+}
+
+// Butter Animation Frame API (Option C)
+void ReanimatedModuleProxy::beginAnimationFrame(jsi::Runtime &rt, const jsi::Value &config) {
+  auto parsedConfig = parseButterAnimationConfig(rt, config);
+  butterAnimationManager_->beginFrame(parsedConfig);
+}
+
+void ReanimatedModuleProxy::endAnimationFrame(jsi::Runtime &) {
+  butterAnimationManager_->endFrame();
 }
 
 } // namespace reanimated

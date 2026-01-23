@@ -1,4 +1,18 @@
 'use strict';
+/**
+ * ============================================================================
+ * FORK MODIFICATION: CSS Transitions Manager (Butter Version)
+ * ============================================================================
+ * 
+ * This is butter's CSSTransitionsManager which uses registerCSSTransition
+ * and updateCSSTransition instead of the upstream runCSSTransition approach.
+ * 
+ * Key difference: Views register their transition config at mount and update
+ * it when needed, rather than triggering transitions per prop change.
+ * 
+ * This enables the global withAnimation() API to control all registered views.
+ * ============================================================================
+ */
 import type { ShadowNodeWrapper } from '../../../commonTypes';
 import type {
   CSSTransitionProperties,

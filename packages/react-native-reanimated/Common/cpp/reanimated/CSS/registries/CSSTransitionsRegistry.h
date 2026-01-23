@@ -1,5 +1,6 @@
 #pragma once
 
+#include <reanimated/Butter/ButterAnimationManager.h>
 #include <reanimated/CSS/core/CSSTransition.h>
 #include <reanimated/CSS/registries/StaticPropsRegistry.h>
 #include <reanimated/CSS/utils/DelayedItemsManager.h>
@@ -29,6 +30,11 @@ class CSSTransitionsRegistry : public UpdatesRegistry, public std::enable_shared
   void updateSettings(Tag viewTag, const PartialCSSTransitionConfig &config);
   void remove(Tag viewTag) override;
 
+  // Butter: Set the animation manager for global config support
+  void setButterAnimationManager(const std::shared_ptr<ButterAnimationManager> &manager) {
+    butterAnimationManager_ = manager;
+  }
+
   void update(double timestamp);
 
  private:
@@ -46,6 +52,9 @@ class CSSTransitionsRegistry : public UpdatesRegistry, public std::enable_shared
   void scheduleOrActivateTransition(const std::shared_ptr<CSSTransition> &transition);
   PropsObserver createPropsObserver(Tag viewTag);
   void updateInUpdatesRegistry(const std::shared_ptr<CSSTransition> &transition, const folly::dynamic &updates);
+
+  // Butter: Reference to global animation manager
+  std::shared_ptr<ButterAnimationManager> butterAnimationManager_;
 };
 
 } // namespace reanimated::css

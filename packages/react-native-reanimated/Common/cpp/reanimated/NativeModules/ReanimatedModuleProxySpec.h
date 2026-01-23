@@ -81,13 +81,17 @@ class JSI_EXPORT ReanimatedModuleProxySpec : public TurboModule {
   applyCSSAnimations(jsi::Runtime &rt, const jsi::Value &shadowNodeWrapper, const jsi::Value &animationUpdates) = 0;
   virtual void unregisterCSSAnimations(const jsi::Value &viewTag) = 0;
 
-  // CSS transitions
+  // CSS transitions (FORK: Butter uses register/update instead of run)
   virtual void
   registerCSSTransition(jsi::Runtime &rt, const jsi::Value &shadowNodeWrapper, const jsi::Value &transitionConfig) = 0;
   virtual void updateCSSTransition(jsi::Runtime &rt, const jsi::Value &viewTag, const jsi::Value &configUpdates) = 0;
   virtual void unregisterCSSTransition(jsi::Runtime &rt, const jsi::Value &viewTag) = 0;
 
   virtual jsi::Value getSettledUpdates(jsi::Runtime &rt) = 0;
+
+  // FORK: Butter Animation Frame API (Global withAnimation support)
+  virtual void beginAnimationFrame(jsi::Runtime &rt, const jsi::Value &config) = 0;
+  virtual void endAnimationFrame(jsi::Runtime &rt) = 0;
 };
 
 } // namespace reanimated

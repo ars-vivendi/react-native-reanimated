@@ -144,6 +144,19 @@ static jsi::Value REANIMATED_SPEC_PREFIX(
   return static_cast<ReanimatedModuleProxySpec *>(&turboModule)->getSettledUpdates(rt);
 }
 
+// Butter Animation Frame API (Option C)
+static jsi::Value REANIMATED_SPEC_PREFIX(
+    beginAnimationFrame)(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value *args, size_t) {
+  static_cast<ReanimatedModuleProxySpec *>(&turboModule)->beginAnimationFrame(rt, std::move(args[0]));
+  return jsi::Value::undefined();
+}
+
+static jsi::Value REANIMATED_SPEC_PREFIX(
+    endAnimationFrame)(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value *args, size_t) {
+  static_cast<ReanimatedModuleProxySpec *>(&turboModule)->endAnimationFrame(rt);
+  return jsi::Value::undefined();
+}
+
 ReanimatedModuleProxySpec::ReanimatedModuleProxySpec(const std::shared_ptr<CallInvoker> &jsInvoker)
     : TurboModule("NativeReanimated", jsInvoker) {
   methodMap_["registerEventHandler"] = MethodMetadata{3, REANIMATED_SPEC_PREFIX(registerEventHandler)};
@@ -178,6 +191,10 @@ ReanimatedModuleProxySpec::ReanimatedModuleProxySpec(const std::shared_ptr<CallI
   methodMap_["unregisterCSSTransition"] = MethodMetadata{1, REANIMATED_SPEC_PREFIX(unregisterCSSTransition)};
 
   methodMap_["getSettledUpdates"] = MethodMetadata{1, REANIMATED_SPEC_PREFIX(getSettledUpdates)};
+
+  // Butter Animation Frame API (Option C)
+  methodMap_["beginAnimationFrame"] = MethodMetadata{1, REANIMATED_SPEC_PREFIX(beginAnimationFrame)};
+  methodMap_["endAnimationFrame"] = MethodMetadata{0, REANIMATED_SPEC_PREFIX(endAnimationFrame)};
 }
 
 } // namespace reanimated

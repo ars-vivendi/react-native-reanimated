@@ -1,6 +1,7 @@
 #pragma once
 
 #include <reanimated/AnimatedSensor/AnimatedSensorModule.h>
+#include <reanimated/Butter/ButterAnimationManager.h>
 #include <reanimated/CSS/core/CSSAnimation.h>
 #include <reanimated/CSS/core/CSSTransition.h>
 #include <reanimated/CSS/misc/ViewStylesRepository.h>
@@ -117,12 +118,22 @@ class ReanimatedModuleProxy : public ReanimatedModuleProxySpec,
       override;
   void unregisterCSSAnimations(const jsi::Value &viewTag) override;
 
+  // FORK: Butter uses register/update instead of run
   void registerCSSTransition(jsi::Runtime &rt, const jsi::Value &shadowNodeWrapper, const jsi::Value &transitionConfig)
       override;
   void updateCSSTransition(jsi::Runtime &rt, const jsi::Value &viewTag, const jsi::Value &configUpdates) override;
   void unregisterCSSTransition(jsi::Runtime &rt, const jsi::Value &viewTag) override;
 
   jsi::Value getSettledUpdates(jsi::Runtime &rt) override;
+
+  // FORK: Butter Animation Frame API (Global withAnimation support)
+  void beginAnimationFrame(jsi::Runtime &rt, const jsi::Value &config) override;
+  void endAnimationFrame(jsi::Runtime &rt) override;
+
+  // Getter for ButterAnimationManager (used by CSSTransition)
+  inline std::shared_ptr<ButterAnimationManager> getButterAnimationManager() const {
+    return butterAnimationManager_;
+  }
 
   void cssLoopCallback(const double /*timestampMs*/);
 
@@ -209,6 +220,9 @@ class ReanimatedModuleProxy : public ReanimatedModuleProxySpec,
 
   const SynchronouslyUpdateUIPropsFunction synchronouslyUpdateUIPropsFunction_;
   const PreserveMountedTagsFunction filterUnmountedTagsFunction_;
+
+  // FORK: Butter Animation Manager (Global withAnimation support)
+  const std::shared_ptr<ButterAnimationManager> butterAnimationManager_;
 
   std::shared_ptr<UIManager> uiManager_;
   std::shared_ptr<LayoutAnimationsProxyCommon> layoutAnimationsProxy_;

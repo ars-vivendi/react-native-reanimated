@@ -1,5 +1,6 @@
 #pragma once
 
+#include <reanimated/Butter/ButterAnimationManager.h>
 #include <reanimated/CSS/configs/CSSTransitionConfig.h>
 #include <reanimated/CSS/progress/KeyframeProgressProvider.h>
 #include <reanimated/CSS/progress/RawProgressProvider.h>
@@ -56,11 +57,22 @@ class TransitionProgressProvider final {
 
   void discardFinishedProgressProviders();
   void discardIrrelevantProgressProviders(const std::unordered_set<std::string> &transitionPropertyNames);
+  
+  // Standard runProgressProviders with per-property settings map
   void runProgressProviders(
       double timestamp,
       const CSSTransitionPropertiesSettings &propertiesSettings,
       const PropertyNames &changedPropertyNames,
       const std::unordered_set<std::string> &reversedPropertyNames);
+  
+  // Butter optimization: runProgressProviders with uniform global config for all properties
+  // Avoids creating temporary per-property settings map
+  void runProgressProviders(
+      double timestamp,
+      const ButterAnimationManager::GlobalAnimationConfig &globalConfig,
+      const PropertyNames &changedPropertyNames,
+      const std::unordered_set<std::string> &reversedPropertyNames);
+      
   void update(double timestamp);
 
  private:
