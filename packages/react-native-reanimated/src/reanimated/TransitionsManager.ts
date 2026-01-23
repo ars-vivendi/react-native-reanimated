@@ -46,8 +46,9 @@ export class TransitionsManager {
    */
   private buildConfig(): NormalizedCSSTransitionConfig {
     if (this.animatableProps === 'all') {
+      // undefined means "all properties" in reanimated's type system
       return {
-        properties: 'all',
+        properties: undefined,
         settings: {
           all: TransitionsManager.DEFAULT_SETTINGS,
         },

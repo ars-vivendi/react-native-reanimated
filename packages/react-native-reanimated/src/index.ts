@@ -90,7 +90,7 @@ export type {
   AnimatedViewProps,
   AnimatedTextProps,
   AnimatedImageProps,
-  AnimatedScrollViewProps,
+  AnimatedScrollViewProps as ButterAnimatedScrollViewProps,
   AnimatedFlatListProps,
 } from './reanimated';
 

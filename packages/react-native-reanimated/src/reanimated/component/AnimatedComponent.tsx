@@ -4,8 +4,9 @@ import { Component } from 'react';
 import type { StyleProp } from 'react-native';
 import { Platform, StyleSheet } from 'react-native';
 
-import type { AnyComponent, AnyRecord, PlainStyle, PropsBuilder } from '../../common';
-import { IS_JEST, ReanimatedError, SHOULD_BE_USE_WEB } from '../../common';
+import type { AnyComponent, AnyRecord, PlainStyle } from '../../common';
+import { IS_JEST, ReanimatedError, SHOULD_BE_USE_WEB, hasPropsBuilder, getPropsBuilder } from '../../common';
+import type { NativePropsBuilder } from '../../common/style/propsBuilder';
 import { LayoutAnimationType } from '../../commonTypes';
 import type {
   InternalHostInstance,
@@ -21,7 +22,6 @@ import { getShadowNodeWrapperFromRef } from '../../fabricUtils';
 import { findHostInstance } from '../../platform-specific/findHostInstance';
 import { markNodeAsRemovable, unmarkNodeAsRemovable } from '../../css/native';
 import { setViewStyle } from '../../css/native/proxy';
-import { getPropsBuilder, hasPropsBuilder } from '../../css/native/registry';
 import { updateLayoutAnimations } from '../../UpdateLayoutAnimations';
 import { maybeBuild } from '../../animationBuilder';
 import { TransitionsManager } from '../TransitionsManager';
@@ -36,7 +36,7 @@ if (SHOULD_BE_USE_WEB) {
 export type AnimatedComponentProps = Record<string, unknown> &
   Partial<AnimatedPrimitiveProps> & {
     ref?: Ref<Component>;
-    style?: StyleProp<PlainStyle>;
+    style?: StyleProp<AnimatedStyle>;
   };
 
 /**
@@ -59,7 +59,7 @@ export default class AnimatedComponent<
   ChildComponent: AnyComponent;
 
   _transitionsManager?: TransitionsManager;
-  _styleBuilder: PropsBuilder<AnyRecord> | null = null;
+  _styleBuilder: NativePropsBuilder | null = null;
 
   _viewInfo?: ViewInfo;
   _animatedStyle: AnimatedStyle = {};
@@ -212,7 +212,7 @@ export default class AnimatedComponent<
       // This establishes the baseline so that subsequent setViewStyle() calls can detect changes.
       // Without this, the first setViewStyle() won't trigger PropsObserver (no old props to compare).
       // Use cached _animatedStyle (already flattened by _updateStyles)
-      const normalizedStyle = this._styleBuilder?.buildFrom(this._animatedStyle);
+      const normalizedStyle = this._styleBuilder?.build(this._animatedStyle as Record<string, unknown>);
       if (normalizedStyle) {
         setViewStyle(viewInfo.viewTag as number, normalizedStyle);
       }
@@ -286,7 +286,7 @@ export default class AnimatedComponent<
     // Use cached _animatedStyle (already flattened by _updateStyles above)
     if (!SHOULD_BE_USE_WEB && this._viewInfo?.viewTag && this._styleBuilder) {
       const viewTag = this._viewInfo.viewTag as number;
-      const normalizedStyle = this._styleBuilder.buildFrom(this._animatedStyle);
+      const normalizedStyle = this._styleBuilder.build(this._animatedStyle as Record<string, unknown>);
       if (normalizedStyle) {
         setViewStyle(viewTag, normalizedStyle);
       }
