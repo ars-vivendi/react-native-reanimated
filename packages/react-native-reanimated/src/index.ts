@@ -1,5 +1,43 @@
 'use strict';
 
+/**
+ * ============================================================================
+ * @ars-vivendi/react-native-reanimated - Global Animation Fork
+ * ============================================================================
+ *
+ * DESIGN DECISION: Global Animation with withAnimation() ONLY
+ *
+ * This fork removes explicit SharedValue and prop-level animation APIs in favor
+ * of a global animation context triggered by withAnimation().
+ *
+ * REMOVED APIs (not deprecated - removed):
+ * - useSharedValue() - No explicit shared values
+ * - useAnimatedStyle() - Styles animate automatically via withAnimation()
+ * - useAnimatedProps() - Props animate automatically via withAnimation()
+ * - withTiming(), withSpring(), withDecay() - No explicit animation wrappers
+ * - Animation composition (withSequence, withRepeat, etc.) for shared values
+ *
+ * KEPT APIs:
+ * - Layout animations (entering, exiting, layout) - set per View
+ * - Screen transitions
+ * - CSS animations and keyframes
+ * - useAnimatedRef, useAnimatedScrollHandler, etc.
+ *
+ * NEW APIs:
+ * - withAnimation(config, callback) - The ONLY way to trigger update animations
+ * - Animated.View, Animated.Text, etc. - Auto-animate style changes
+ *
+ * @example
+ * import { withAnimation, Animated } from '@ars-vivendi/react-native-reanimated';
+ *
+ * withAnimation({ duration: 300, easing: 'ease-out' }, () => {
+ *   setExpanded(!expanded);
+ * });
+ *
+ * <Animated.View style={{ opacity: expanded ? 1 : 0.5 }} />
+ * ============================================================================
+ */
+
 import './publicGlobals';
 
 import { initializeReanimatedModule } from './initializers';
@@ -14,7 +52,61 @@ import * as Animated from './Animated';
 
 export default Animated;
 
-export { createAnimatedComponent } from './Animated';
+// ============================================================================
+// BUTTER API - Global Animation Context
+// ============================================================================
+
+/**
+ * withAnimation - The ONLY way to trigger update animations.
+ * Wrap state changes to animate them globally.
+ */
+export {
+  withAnimation,
+  getCurrentAnimationConfig,
+  Animated,
+  createAnimatedComponent,
+} from './reanimated';
+
+export type {
+  AnimationConfig,
+  AnimatedPrimitiveProps,
+  AnimatedStyle as ButterAnimatedStyle,
+  AnimatedProps as ButterAnimatedProps,
+  AnimatedViewProps,
+  AnimatedTextProps,
+  AnimatedImageProps,
+  AnimatedScrollViewProps,
+  AnimatedFlatListProps,
+} from './reanimated';
+
+/**
+ * CSS easing functions for use with withAnimation().
+ */
+export { cubicBezier, linear, steps } from './css/easing';
+export type { CubicBezierParams, CSSEasingKeyword } from './context';
+
+// ============================================================================
+// REMOVED: SharedValue and Explicit Animation APIs
+// ============================================================================
+// The following APIs are intentionally removed (not deprecated).
+// Use withAnimation() for all update animations instead.
+
+/*
+// REMOVED: Explicit animation wrappers for SharedValue
+export {
+  withClamp,
+  withDecay,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withSpring,
+  withTiming,
+} from './animation';
+*/
+
+// Keep only cancelAnimation and defineAnimation for internal use
+export { createAnimatedComponent as createAnimatedComponentLegacy } from './Animated';
+// Keep type exports for compatibility (types don't affect runtime behavior)
 export type {
   DecayAnimation,
   DelayAnimation,
@@ -27,6 +119,10 @@ export type {
   WithSpringConfig,
   WithTimingConfig,
 } from './animation';
+
+/*
+// REMOVED: Animation functions that wrap SharedValue
+// Use withAnimation() instead for all update animations
 export {
   cancelAnimation,
   defineAnimation,
@@ -45,6 +141,21 @@ export {
   withSequence,
   withSpring,
   withTiming,
+} from './animation';
+*/
+
+// Keep spring configs as they may be useful for layout animations
+export {
+  cancelAnimation,
+  defineAnimation,
+  GentleSpringConfig,
+  GentleSpringConfigWithDuration,
+  Reanimated3DefaultSpringConfig,
+  Reanimated3DefaultSpringConfigWithDuration,
+  SnappySpringConfig,
+  SnappySpringConfigWithDuration,
+  WigglySpringConfig,
+  WigglySpringConfigWithDuration,
 } from './animation';
 export type { ParsedColorArray } from './Colors';
 export { convertToRGBA, isColor } from './Colors';
@@ -126,14 +237,16 @@ export type {
   ScrollHandlers,
   UseHandlerContext,
 } from './hook';
+
+// Keep non-SharedValue hooks
 export {
   useAnimatedKeyboard,
-  useAnimatedProps,
+  // useAnimatedProps,      // REMOVED: Use withAnimation() instead
   useAnimatedReaction,
   useAnimatedRef,
   useAnimatedScrollHandler,
   useAnimatedSensor,
-  useAnimatedStyle,
+  // useAnimatedStyle,      // REMOVED: Use withAnimation() instead - styles auto-animate
   useComposedEventHandler,
   useDerivedValue,
   useEvent,
@@ -143,8 +256,17 @@ export {
   useScrollOffset,
   /** @deprecated Please use {@link useScrollOffset} instead. */
   useScrollOffset as useScrollViewOffset,
-  useSharedValue,
+  // useSharedValue,        // REMOVED: No explicit shared values - use withAnimation()
 } from './hook';
+
+/*
+// REMOVED: SharedValue and animated style/props hooks
+// These are replaced by withAnimation() global animation context
+//
+// useSharedValue - No explicit shared values
+// useAnimatedStyle - Styles animate automatically via withAnimation()
+// useAnimatedProps - Props animate automatically via withAnimation()
+*/
 export type {
   InterpolateConfig,
   InterpolateHSV,
