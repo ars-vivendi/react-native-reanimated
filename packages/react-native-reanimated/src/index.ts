@@ -5,36 +5,51 @@
  * @ars-vivendi/react-native-reanimated - Global Animation Fork
  * ============================================================================
  *
- * DESIGN DECISION: Global Animation with withAnimation() ONLY
+ * FORK DESIGN PRINCIPLES (The Whole Point of This Fork):
  *
- * This fork removes explicit SharedValue and prop-level animation APIs in favor
- * of a global animation context triggered by withAnimation().
+ * 1. UPDATE ANIMATION IS ONLY SET BY GLOBAL withAnimation()
+ *    - No useAnimatedStyle(), useAnimatedProps(), or useSharedValue()
+ *    - No withTiming(), withSpring(), withDecay() for update animations
+ *    - Call withAnimation({ duration, easing }, callback) to animate state changes
  *
- * REMOVED APIs (not deprecated - removed):
- * - useSharedValue() - No explicit shared values
- * - useAnimatedStyle() - Styles animate automatically via withAnimation()
- * - useAnimatedProps() - Props animate automatically via withAnimation()
- * - withTiming(), withSpring(), withDecay() - No explicit animation wrappers
- * - Animation composition (withSequence, withRepeat, etc.) for shared values
+ * 2. NO PUBLIC VIEW-SPECIFIC UPDATE ANIMATION OR SHAREDVALUE WRAPPING ANIMATION
+ *    - Views don't have individual animation configurations for updates
+ *    - All update animations flow from the global withAnimation() context
+ *    - EXCEPTION: Entering and exiting animations ARE allowed per view
  *
- * KEPT APIs:
- * - Layout animations (entering, exiting, layout) - set per View
+ * 3. ALL ANIMATABLE VIEWS AUTOMATICALLY PARTICIPATE IN LAYOUT ANIMATION
+ *    - No explicit "animatable" prop or configuration needed
+ *    - Animated.View, Animated.Text, etc. auto-animate style changes
+ *    - Layout changes are animated by default when inside withAnimation()
+ *
+ * WHAT IS KEPT FROM REANIMATED (follow upstream as much as possible):
+ * - Layout animations (entering, exiting, layout transitions) - per View
  * - Screen transitions
  * - CSS animations and keyframes
- * - useAnimatedRef, useAnimatedScrollHandler, etc.
+ * - useAnimatedRef, useAnimatedScrollHandler, useAnimatedReaction, etc.
+ * - All internal implementation that doesn't conflict with above principles
  *
- * NEW APIs:
- * - withAnimation(config, callback) - The ONLY way to trigger update animations
- * - Animated.View, Animated.Text, etc. - Auto-animate style changes
+ * WHAT IS REMOVED (not deprecated - intentionally removed):
+ * - useSharedValue() - No explicit shared values
+ * - useAnimatedStyle() - Styles animate via withAnimation() context
+ * - useAnimatedProps() - Props animate via withAnimation() context
+ * - withTiming(), withSpring(), withDecay() - Use withAnimation() instead
+ * - withSequence(), withRepeat(), withDelay(), withClamp() for updates
  *
  * @example
  * import { withAnimation, Animated } from '@ars-vivendi/react-native-reanimated';
  *
+ * // The ONLY way to trigger update animations
  * withAnimation({ duration: 300, easing: 'ease-out' }, () => {
  *   setExpanded(!expanded);
  * });
  *
+ * // All Animated components auto-animate style changes
  * <Animated.View style={{ opacity: expanded ? 1 : 0.5 }} />
+ *
+ * // Entering/exiting animations are still per-view (allowed)
+ * <Animated.View entering={FadeIn} exiting={FadeOut} />
+ *
  * ============================================================================
  */
 
