@@ -1,21 +1,21 @@
 {
   "expo": {
-    "name": "butter-example",
-    "slug": "butter-example",
+    "name": "@ars-vivendi/react-native-reanimated Example",
+    "slug": "ars-vivendi-reanimated-example",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "butter-example",
+    "scheme": "ars-vivendi-reanimated-example",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.example.butterexample"
+      "bundleIdentifier": "com.arsvivendi.reanimatedexample"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#ffffff"
       },
-      "package": "com.example.butterexample"
+      "package": "com.arsvivendi.reanimatedexample"
     },
     "web": {
       "bundler": "metro",

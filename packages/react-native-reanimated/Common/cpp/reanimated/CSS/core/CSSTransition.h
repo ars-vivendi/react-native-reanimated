@@ -1,5 +1,6 @@
 #pragma once
 
+#include <reanimated/Butter/ButterAnimationManager.h>
 #include <reanimated/CSS/configs/CSSTransitionConfig.h>
 #include <reanimated/CSS/easing/EasingFunctions.h>
 #include <reanimated/CSS/interpolation/styles/TransitionStyleInterpolator.h>
@@ -27,7 +28,14 @@ class CSSTransition {
   PropertyNames getAllowedProperties(const folly::dynamic &oldProps, const folly::dynamic &newProps);
 
   void updateSettings(const PartialCSSTransitionConfig &config);
-  folly::dynamic run(const ChangedProps &changedProps, const folly::dynamic &lastUpdateValue, double timestamp);
+  
+  // Butter: Optional global config override (Option C)
+  folly::dynamic run(
+      const ChangedProps &changedProps,
+      const folly::dynamic &lastUpdateValue,
+      double timestamp,
+      const std::optional<ButterAnimationManager::GlobalAnimationConfig> &globalConfig = std::nullopt);
+      
   folly::dynamic update(double timestamp);
 
  private:

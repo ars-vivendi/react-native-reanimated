@@ -56,10 +56,8 @@ export default class CSSManager implements ICSSManager {
       setViewStyle(this.viewTag, normalizedStyle);
     }
 
-    this.cssTransitionsManager.update(
-      transitionProperties,
-      normalizedStyle ?? {}
-    );
+    // FORK: Butter's CSSTransitionsManager only takes transitionProperties
+    this.cssTransitionsManager.update(transitionProperties);
     this.cssAnimationsManager.update(animationProperties);
 
     // If the current update is not the fist one, we want to update CSS

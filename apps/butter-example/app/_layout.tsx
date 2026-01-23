@@ -8,7 +8,7 @@ export default function RootLayout() {
         <Stack.Screen 
           name="index" 
           options={{ 
-            title: 'Reanimated Animation Demo',
+            title: '@ars-vivendi/react-native-reanimated Demo',
             headerShown: false,
           }} 
         />

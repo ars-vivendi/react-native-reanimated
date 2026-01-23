@@ -127,9 +127,15 @@ PropsObserver CSSTransitionsRegistry::createPropsObserver(const Tag viewTag) {
     {
       std::lock_guard<std::mutex> lock{strongThis->mutex_};
 
+      // Butter Option C: Get global config if animation frame is active
+      std::optional<ButterAnimationManager::GlobalAnimationConfig> globalConfig = std::nullopt;
+      if (strongThis->butterAnimationManager_) {
+        globalConfig = strongThis->butterAnimationManager_->getConfig();
+      }
+
       const auto &shadowNode = transition->getShadowNode();
       const auto &lastUpdates = strongThis->getUpdatesFromRegistry(shadowNode->getTag());
-      const auto &transitionStartStyle = transition->run(changedProps, lastUpdates, strongThis->getCurrentTimestamp_());
+      const auto &transitionStartStyle = transition->run(changedProps, lastUpdates, strongThis->getCurrentTimestamp_(), globalConfig);
       strongThis->updateInUpdatesRegistry(transition, transitionStartStyle);
       strongThis->scheduleOrActivateTransition(transition);
     }

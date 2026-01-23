@@ -1,21 +1,37 @@
 const { getDefaultConfig } = require('expo/metro-config');
+const {
+  wrapWithReanimatedMetroConfig,
+} = require('react-native-reanimated/metro-config');
+const { getMonorepoMetroOptions } = require('../../scripts/metro');
 const path = require('path');
 
-const projectRoot = __dirname;
-const workspaceRoot = path.resolve(projectRoot, '../..');
+const defaultConfig = getDefaultConfig(__dirname);
 
-const config = getDefaultConfig(projectRoot);
+// Monorepo setup
+const monorepoRoot = path.resolve(__dirname, '../..');
+const appsRoot = path.resolve(monorepoRoot, 'apps');
+const reanimatedPath = path.resolve(monorepoRoot, 'packages', 'react-native-reanimated');
+const workletsPath = path.resolve(monorepoRoot, 'packages', 'react-native-worklets');
 
-// Watch both the project and the reanimated library
-config.watchFolders = [workspaceRoot];
+// Get monorepo metro options for common modules
+const modulesToFilter = ['react', 'react-native'];
+const { blockList, extraNodeModules } = getMonorepoMetroOptions(
+  modulesToFilter,
+  __dirname,
+  defaultConfig
+);
 
-// Let Metro resolve packages from both locations
-config.resolver.nodeModulesPaths = [
-  path.resolve(projectRoot, 'node_modules'),
-  path.resolve(workspaceRoot, 'node_modules'),
+// Add workspace packages to extraNodeModules
+extraNodeModules['react-native-reanimated'] = reanimatedPath;
+extraNodeModules['@ars-vivendi/react-native-reanimated'] = reanimatedPath;
+extraNodeModules['react-native-worklets'] = workletsPath;
+
+defaultConfig.watchFolders = [monorepoRoot, appsRoot];
+defaultConfig.resolver.blockList = blockList;
+defaultConfig.resolver.extraNodeModules = extraNodeModules;
+defaultConfig.resolver.nodeModulesPaths = [
+  path.resolve(__dirname, 'node_modules'),
+  path.resolve(monorepoRoot, 'node_modules'),
 ];
 
-// Ensure we're not picking up extra node_modules from the workspace
-config.resolver.disableHierarchicalLookup = true;
-
-module.exports = config;
+module.exports = wrapWithReanimatedMetroConfig(defaultConfig);

@@ -3,8 +3,8 @@ import { StyleSheet, Pressable, View, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
-// Import from react-native-reanimated (local linked package)
-import { Animated, withAnimation } from 'react-native-reanimated';
+// Import Reanimated animation library
+import { Animated, withAnimation } from '@ars-vivendi/react-native-reanimated';
 
 export default function Index() {
   const [expanded, setExpanded] = useState(false);
@@ -26,11 +26,11 @@ export default function Index() {
       <StatusBar style="auto" />
       
       <Text style={styles.title}>
-        ✨ Reanimated Fork Test
+        ✨ Reanimated Animation Test
       </Text>
       
       <Text style={styles.subtitle}>
-        Tap the box to test global animation!
+        Tap the box to test state changes!
       </Text>
 
       <Pressable onPress={handlePress}>
@@ -60,7 +60,7 @@ export default function Index() {
           Color: {currentColor}
         </Text>
         <Text style={styles.infoText}>
-          Library: react-native-reanimated (fork) ✓
+          Library: @ars-vivendi/react-native-reanimated ✓
         </Text>
       </View>
 
@@ -84,7 +84,7 @@ export default function Index() {
       </View>
       
       <Text style={styles.note}>
-        ℹ️ Using react-native-reanimated fork with global withAnimation().{'\n'}
+        ℹ️ Using @ars-vivendi/react-native-reanimated for CSS-like transitions.{'\n'}
         All style changes are automatically animated!
       </Text>
     </SafeAreaView>
@@ -152,6 +152,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#8892b0',
     textAlign: 'center',
-    lineHeight: 20,
+    fontStyle: 'italic',
   },
 });

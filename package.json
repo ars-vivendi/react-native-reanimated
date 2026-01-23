@@ -15,7 +15,8 @@
       "apps/macos-example",
       "apps/tvos-example",
       "apps/web-example",
-      "apps/next-example"
+      "apps/next-example",
+      "apps/butter-example"
     ]
   },
   "private": true,

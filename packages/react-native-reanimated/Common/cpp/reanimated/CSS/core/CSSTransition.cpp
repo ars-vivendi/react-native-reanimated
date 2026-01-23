@@ -88,10 +88,23 @@ void CSSTransition::updateSettings(const PartialCSSTransitionConfig &config) {
   }
 }
 
-folly::dynamic
-CSSTransition::run(const ChangedProps &changedProps, const folly::dynamic &lastUpdateValue, const double timestamp) {
+folly::dynamic CSSTransition::run(
+    const ChangedProps &changedProps,
+    const folly::dynamic &lastUpdateValue,
+    const double timestamp,
+    const std::optional<ButterAnimationManager::GlobalAnimationConfig> &globalConfig) {
   const auto reversedProperties = styleInterpolator_.updateInterpolatedProperties(changedProps, lastUpdateValue);
-  progressProvider_.runProgressProviders(timestamp, settings_, changedProps.changedPropertyNames, reversedProperties);
+
+  // Butter Option C: Use global config directly if provided, otherwise use registered settings
+  if (globalConfig.has_value()) {
+    // Direct overload - avoids creating temporary settings map
+    progressProvider_.runProgressProviders(
+        timestamp, globalConfig.value(), changedProps.changedPropertyNames, reversedProperties);
+  } else {
+    progressProvider_.runProgressProviders(
+        timestamp, settings_, changedProps.changedPropertyNames, reversedProperties);
+  }
+  
   return update(timestamp);
 }
 
