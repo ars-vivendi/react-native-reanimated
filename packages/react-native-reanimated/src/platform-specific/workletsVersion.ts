@@ -1,10 +1,11 @@
 'use strict';
 
-// @ts-expect-error There's no types for this script.
-import validateWorkletsVersion from 'react-native-reanimated/scripts/validate-worklets-version';
-
 import { ReanimatedError } from '../common/errors';
 import { jsVersion as reanimatedVersion } from './jsVersion';
+
+// Use dynamic require to avoid TypeScript including scripts folder in build output
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const validateWorkletsVersion = require('@ars-vivendi/react-native-reanimated/scripts/validate-worklets-version');
 
 export function assertWorkletsVersion() {
   const result = validateWorkletsVersion(reanimatedVersion);
