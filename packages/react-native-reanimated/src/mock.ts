@@ -18,20 +18,24 @@ import type {
   WithTimingConfig,
 } from './index';
 import {
-  advanceAnimationByFrame,
-  advanceAnimationByTime,
-  ColorSpace,
-  Extrapolation,
-  getAnimatedStyle,
   InterfaceOrientation,
   IOSReferenceFrame,
   KeyboardState,
   reanimatedVersion,
   ReduceMotion,
   SensorType,
+} from './index';
+// Jest utilities - imported directly since they're not re-exported from index
+import {
+  advanceAnimationByFrame,
+  advanceAnimationByTime,
+  getAnimatedStyle,
   setUpTests,
   withReanimatedTimer,
-} from './index';
+} from './jestUtils';
+// These were removed from public API but mock still needs them
+import { Extrapolation } from './interpolation';
+import { ColorSpace } from './interpolateColor';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-function
 const NOOP = () => {};
