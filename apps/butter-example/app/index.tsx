@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 // Import Reanimated animation library
-import { Animated, withAnimation } from '@ars-vivendi/react-native-reanimated';
+import { Animated, withAnimation } from 'react-native-reanimated';
 
 export default function Index() {
   const [expanded, setExpanded] = useState(false);
