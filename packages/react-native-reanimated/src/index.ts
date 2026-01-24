@@ -86,12 +86,12 @@ export {
 export type {
   AnimationConfig,
   AnimatedPrimitiveProps,
-  AnimatedStyle as ButterAnimatedStyle,
-  AnimatedProps as ButterAnimatedProps,
+  AnimatedStyle,
+  AnimatedProps,
   AnimatedViewProps,
   AnimatedTextProps,
   AnimatedImageProps,
-  AnimatedScrollViewProps as ButterAnimatedScrollViewProps,
+  AnimatedScrollViewProps,
   AnimatedFlatListProps,
 } from './reanimated';
 
@@ -120,8 +120,6 @@ export {
 } from './animation';
 */
 
-// Keep only cancelAnimation and defineAnimation for internal use
-export { createAnimatedComponent as createAnimatedComponentLegacy } from './Animated';
 // Keep type exports for compatibility (types don't affect runtime behavior)
 export type {
   DecayAnimation,
@@ -173,17 +171,19 @@ export {
   WigglySpringConfig,
   WigglySpringConfigWithDuration,
 } from './animation';
-export type { ParsedColorArray } from './Colors';
-export { convertToRGBA, isColor } from './Colors';
+// Color utilities are internal - not exported
+// export type { ParsedColorArray } from './Colors';
+// export { convertToRGBA, isColor } from './Colors';
 export { ReanimatedLogLevel } from './common';
-export { DynamicColorIOS, PlatformColor, processColor } from './common';
+// Platform color utilities are internal
+// export { DynamicColorIOS, PlatformColor, processColor } from './common';
 export type {
   AnimatableValue,
   AnimatableValueObject,
   AnimatedKeyboardInfo,
   AnimatedKeyboardOptions,
   AnimatedSensor,
-  AnimatedStyle,
+  // AnimatedStyle - exported from ./reanimated
   AnimatedTransform,
   Animation,
   AnimationCallback,
@@ -221,16 +221,17 @@ export { LayoutAnimationConfig } from './component/LayoutAnimationConfig';
 export type { PerformanceMonitorProps } from './component/PerformanceMonitor';
 export { PerformanceMonitor } from './component/PerformanceMonitor';
 export { ReducedMotionConfig } from './component/ReducedMotionConfig';
-export type { AnimatedScrollViewProps } from './component/ScrollView';
+// AnimatedScrollViewProps - exported from ./reanimated
 export { configureReanimatedLogger } from './ConfigHelper';
 export {
   enableLayoutAnimations,
   getViewProp,
   isConfigured,
   isReanimated3,
-  makeMutable,
+  // makeMutable - internal only, not exported
 } from './core';
-export * from './css';
+// Replace wildcard CSS export with selective exports
+// export * from './css';
 export type { EasingFunctionFactory } from './Easing';
 export { Easing } from './Easing';
 export {
@@ -239,7 +240,8 @@ export {
   setDynamicFeatureFlag,
 } from './featureFlags';
 export type { FrameInfo } from './frameCallback';
-export type { AnimatedProps, EntryOrExitLayoutType } from './helperTypes';
+// AnimatedProps - exported from ./reanimated
+export type { EntryOrExitLayoutType } from './helperTypes';
 export type {
   AnimatedRef,
   DerivedValue,
@@ -254,17 +256,17 @@ export type {
   UseHandlerContext,
 } from './hook';
 
-// Keep non-SharedValue hooks
+// Keep only hooks that don't rely on SharedValue concept
 export {
   useAnimatedKeyboard,
   // useAnimatedProps,      // REMOVED: Use withAnimation() instead
-  useAnimatedReaction,
+  // useAnimatedReaction,   // REMOVED: Relies on SharedValue
   useAnimatedRef,
   useAnimatedScrollHandler,
   useAnimatedSensor,
   // useAnimatedStyle,      // REMOVED: Use withAnimation() instead - styles auto-animate
   useComposedEventHandler,
-  useDerivedValue,
+  // useDerivedValue,       // REMOVED: Relies on SharedValue
   useEvent,
   useFrameCallback,
   useHandler,
@@ -283,29 +285,16 @@ export {
 // useAnimatedStyle - Styles animate automatically via withAnimation()
 // useAnimatedProps - Props animate automatically via withAnimation()
 */
-export type {
-  InterpolateConfig,
-  InterpolateHSV,
-  InterpolateRGB,
-  InterpolationOptions,
-} from './interpolateColor';
-export {
-  ColorSpace,
-  /** @deprecated Please use {@link Extrapolation} instead. */
-  Extrapolate,
-  interpolateColor,
-  useInterpolateConfig,
-} from './interpolateColor';
-export type { ExtrapolationConfig, ExtrapolationType } from './interpolation';
-export { clamp, Extrapolation, interpolate } from './interpolation';
-export { isSharedValue } from './isSharedValue';
-export {
-  advanceAnimationByFrame,
-  advanceAnimationByTime,
-  getAnimatedStyle,
-  setUpTests,
-  withReanimatedTimer,
-} from './jestUtils';
+// Interpolation APIs are internal - butter uses CSS transitions
+// export type { InterpolateConfig, InterpolateHSV, InterpolateRGB, InterpolationOptions } from './interpolateColor';
+// export { ColorSpace, Extrapolate, interpolateColor, useInterpolateConfig } from './interpolateColor';
+// export type { ExtrapolationConfig, ExtrapolationType } from './interpolation';
+// export { Extrapolation, interpolate } from './interpolation';
+export { clamp } from './interpolation'; // Keep clamp as simple math utility
+// isSharedValue is internal
+// export { isSharedValue } from './isSharedValue';
+// Jest utilities - not exported (user doesn't use jest per requirements)
+// export { advanceAnimationByFrame, advanceAnimationByTime, getAnimatedStyle, setUpTests, withReanimatedTimer } from './jestUtils';
 export type { ReanimatedKeyframe } from './layoutReanimation';
 export {
   BaseAnimationBuilder,
@@ -409,7 +398,8 @@ export {
   ZoomOutRotate,
   ZoomOutUp,
 } from './layoutReanimation';
-export { startMapper, stopMapper } from './mappers';
+// Mappers are internal - used by useDerivedValue etc.
+// export { startMapper, stopMapper } from './mappers';
 export { jsVersion as reanimatedVersion } from './platform-specific/jsVersion';
 export type { ComponentCoords } from './platformFunctions';
 export {
@@ -420,8 +410,9 @@ export {
   setGestureState,
   setNativeProps,
 } from './platformFunctions';
-export { getUseOfValueInStyleWarning } from './pluginUtils';
-export { createAnimatedPropAdapter } from './PropAdapters';
+// Plugin utilities are internal
+// export { getUseOfValueInStyleWarning } from './pluginUtils';
+// export { createAnimatedPropAdapter } from './PropAdapters';
 export type {
   AnimatedScreenTransition,
   GoBackGesture,
@@ -432,13 +423,6 @@ export {
   ScreenTransition,
   startScreenTransition,
 } from './screenTransition';
-export type { WorkletRuntime } from './workletFunctions';
-export {
-  createWorkletRuntime,
-  executeOnUIRuntimeSync,
-  isWorkletFunction,
-  makeShareableCloneRecursive,
-  runOnJS,
-  runOnRuntime,
-  runOnUI,
-} from './workletFunctions';
+// Worklet functions are internal - used by withAnimation etc.
+// export type { WorkletRuntime } from './workletFunctions';
+// export { createWorkletRuntime, executeOnUIRuntimeSync, isWorkletFunction, makeShareableCloneRecursive, runOnJS, runOnRuntime, runOnUI } from './workletFunctions';

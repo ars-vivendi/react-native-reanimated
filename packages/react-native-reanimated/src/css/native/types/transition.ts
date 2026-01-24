@@ -29,3 +29,8 @@ export type NormalizedCSSTransitionConfig = {
 // FORK: Added for updateCSSTransition
 export type NormalizedCSSTransitionConfigUpdates =
   Partial<NormalizedCSSTransitionConfig>;
+
+// FORK: Alias for backward compatibility with existing reanimated code
+// In butter, only NormalizedCSSTransitionConfig is used, but existing
+// reanimated code may reference this type.
+export type CSSTransitionConfig = NormalizedCSSTransitionConfig;
