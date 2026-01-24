@@ -1,5 +1,5 @@
 {
-  "name": "@ars-vivendi/react-native-reanimated",
+  "name": "react-native-reanimated",
   "version": "4.3.0-a9.0",
   "description": "Global animation context fork of react-native-reanimated. Use withAnimation() for CSS-like transitions.",
   "keywords": [
