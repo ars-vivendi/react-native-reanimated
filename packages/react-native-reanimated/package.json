@@ -1,7 +1,7 @@
 {
-  "name": "react-native-reanimated",
-  "version": "4.3.0-main",
-  "description": "More powerful alternative to Animated library for React Native.",
+  "name": "@ars-vivendi/react-native-reanimated",
+  "version": "4.3.0-a9.0",
+  "description": "Global animation context fork of react-native-reanimated. Use withAnimation() for CSS-like transitions.",
   "keywords": [
     "react-native",
     "react",
@@ -79,19 +79,18 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/software-mansion/react-native-reanimated.git",
+    "url": "git+https://github.com/ars-vivendi/react-native-reanimated.git",
     "directory": "packages/react-native-reanimated"
   },
   "author": {
-    "email": "krzys.magiera@gmail.com",
-    "name": "Krzysztof Magiera"
+    "name": "Ars Vivendi"
   },
   "license": "MIT",
   "readmeFilename": "README.md",
   "bugs": {
-    "url": "https://github.com/software-mansion/react-native-reanimated/issues"
+    "url": "https://github.com/ars-vivendi/react-native-reanimated/issues"
   },
-  "homepage": "https://docs.swmansion.com/react-native-reanimated",
+  "homepage": "https://github.com/ars-vivendi/react-native-reanimated",
   "dependencies": {
     "react-native-is-edge-to-edge": "1.2.1",
     "semver": "7.7.3"
