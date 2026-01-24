@@ -1,86 +1,24 @@
 # @ars-vivendi/react-native-reanimated
 
-A fork of [react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) with a global animation context approach.
+A fork of [react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) with a **global animation context** approach.
 
-## Fork Design Principles
+[![npm version](https://img.shields.io/npm/v/@ars-vivendi/react-native-reanimated.svg)](https://www.npmjs.com/package/@ars-vivendi/react-native-reanimated)
 
-This fork exists for **one specific reason**: to replace explicit SharedValue and prop-level animations with a global animation context via `withAnimation()`.
+## Why This Fork?
 
-### Core Principles
-
-#### 1. Update Animation is ONLY Set by Global `withAnimation()`
+This fork replaces explicit `useSharedValue` + `withTiming` patterns with a simpler **CSS-like global animation context**:
 
 ```tsx
-import { withAnimation, Animated } from '@ars-vivendi/react-native-reanimated';
+// Before (standard reanimated)
+const opacity = useSharedValue(0);
+const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
+opacity.value = withTiming(1, { duration: 300 });
 
-// ✅ CORRECT: Use withAnimation() to trigger updates
+// After (this fork)
 withAnimation({ duration: 300, easing: 'ease-out' }, () => {
-  setExpanded(!expanded);
+  setExpanded(true); // All Animated.* components auto-animate
 });
-
-// ❌ REMOVED: No useAnimatedStyle, useSharedValue, withTiming
-// const opacity = useSharedValue(0);
-// const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
-// opacity.value = withTiming(1);
 ```
-
-#### 2. No Public View-Specific Update Animation
-
-- Views don't have individual animation configurations for updates
-- All update animations flow from the global `withAnimation()` context
-- **Exception**: Entering and exiting animations ARE allowed per view
-
-```tsx
-// ✅ ALLOWED: Entering/exiting animations per view
-<Animated.View entering={FadeIn} exiting={FadeOut}>
-  {content}
-</Animated.View>
-
-// ❌ NOT ALLOWED: View-specific update animation config
-// <Animated.View animationConfig={{ duration: 300 }}>
-```
-
-#### 3. All Animatable Views Automatically Participate
-
-- No explicit "animatable" prop or configuration needed
-- `Animated.View`, `Animated.Text`, etc. auto-animate style changes
-- Layout changes are animated by default when inside `withAnimation()`
-
-```tsx
-// All style changes animate automatically when withAnimation() is active
-<Animated.View style={{ 
-  opacity: expanded ? 1 : 0.5,
-  height: expanded ? 200 : 50,
-}} />
-```
-
-## What's Kept from Reanimated
-
-This fork follows upstream react-native-reanimated as much as possible for anything that doesn't conflict with the core principles:
-
-- ✅ Layout animations (entering, exiting, layout transitions)
-- ✅ Screen transitions
-- ✅ CSS animations and keyframes
-- ✅ `useAnimatedRef`, `useAnimatedScrollHandler`, `useAnimatedReaction`
-- ✅ `useDerivedValue`, `useAnimatedSensor`, `useAnimatedKeyboard`
-- ✅ All internal implementation
-
-## What's Removed
-
-These APIs are **intentionally removed** (not deprecated):
-
-| Removed API | Reason | Alternative |
-|-------------|--------|-------------|
-| `useSharedValue()` | No explicit shared values | Use React state + `withAnimation()` |
-| `useAnimatedStyle()` | Styles animate via global context | Style changes auto-animate |
-| `useAnimatedProps()` | Props animate via global context | Prop changes auto-animate |
-| `withTiming()` | No explicit animation wrappers | Use `withAnimation()` |
-| `withSpring()` | No explicit animation wrappers | Use `withAnimation()` |
-| `withDecay()` | No explicit animation wrappers | Use `withAnimation()` |
-| `withSequence()` | For SharedValue composition | N/A |
-| `withRepeat()` | For SharedValue composition | N/A |
-| `withDelay()` | For SharedValue composition | N/A |
-| `withClamp()` | For SharedValue composition | N/A |
 
 ## Installation
 
@@ -93,16 +31,13 @@ yarn add @ars-vivendi/react-native-reanimated
 ## Quick Start
 
 ```tsx
-import { withAnimation, Animated, cubicBezier } from '@ars-vivendi/react-native-reanimated';
+import { withAnimation, Animated, FadeIn, FadeOut } from '@ars-vivendi/react-native-reanimated';
 
 function MyComponent() {
   const [expanded, setExpanded] = useState(false);
 
   const handleToggle = () => {
-    withAnimation({ 
-      duration: 300, 
-      easing: cubicBezier(0.4, 0, 0.2, 1) 
-    }, () => {
+    withAnimation({ duration: 300, easing: 'ease-out' }, () => {
       setExpanded(!expanded);
     });
   };
@@ -122,9 +57,96 @@ function MyComponent() {
 }
 ```
 
+## API
+
+### `withAnimation(config, callback)`
+
+Wraps state changes to animate them globally. All `Animated.*` components that update their styles during the callback will animate.
+
+```tsx
+withAnimation({ 
+  duration: 300,           // Animation duration in ms
+  easing: 'ease-out',      // CSS easing keyword or cubicBezier()
+  delay: 0,                // Delay before animation starts
+}, () => {
+  // State changes here trigger animations
+  setState(newValue);
+});
+```
+
+### `Animated.*` Components
+
+Pre-built animated primitives that auto-animate style changes:
+
+- `Animated.View`
+- `Animated.Text`
+- `Animated.Image`
+- `Animated.ScrollView`
+- `Animated.FlatList`
+
+### CSS Easing Functions
+
+```tsx
+import { cubicBezier, linear, steps } from '@ars-vivendi/react-native-reanimated';
+
+// CSS easing keywords
+withAnimation({ easing: 'ease' }, callback);
+withAnimation({ easing: 'ease-in-out' }, callback);
+withAnimation({ easing: 'linear' }, callback);
+
+// Custom cubic-bezier
+withAnimation({ easing: cubicBezier(0.4, 0, 0.2, 1) }, callback);
+```
+
+### Layout Animations
+
+Entering and exiting animations are still per-view (same as upstream reanimated):
+
+```tsx
+import { FadeIn, FadeOut, SlideInLeft } from '@ars-vivendi/react-native-reanimated';
+
+<Animated.View entering={FadeIn} exiting={FadeOut}>
+  {content}
+</Animated.View>
+```
+
+## Design Principles
+
+1. **Global Animation Context**: Update animations are set by `withAnimation()`, not per-component
+2. **Automatic Participation**: All `Animated.*` components auto-animate when inside `withAnimation()`
+3. **Entering/Exiting Per-View**: Layout animations (entering, exiting) remain per-component
+4. **CSS-like Approach**: Uses CSS transitions under the hood for smooth, predictable animations
+
+## What's Kept from Reanimated
+
+- ✅ Layout animations (entering, exiting, layout transitions)
+- ✅ Screen transitions
+- ✅ `useAnimatedRef`, `useAnimatedScrollHandler`
+- ✅ `useAnimatedSensor`, `useAnimatedKeyboard`
+- ✅ All layout animation builders (FadeIn, SlideIn, etc.)
+
+## What's Removed
+
+| Removed API | Alternative |
+|-------------|-------------|
+| `useSharedValue()` | Use React state + `withAnimation()` |
+| `useAnimatedStyle()` | Styles auto-animate inside `withAnimation()` |
+| `useAnimatedProps()` | Props auto-animate inside `withAnimation()` |
+| `withTiming()`, `withSpring()` | Use `withAnimation()` |
+| `withSequence()`, `withRepeat()` | N/A (use CSS animations for complex sequences) |
+
+## Versioning
+
+This fork uses the format `X.Y.Z-a9.N` where:
+- `X.Y.Z` matches the upstream reanimated version
+- `-a9` is the fork identifier
+- `.N` is the fork patch version
+
+Example: `4.3.0-a9.0` is based on reanimated `4.3.0`.
+
 ## Upstream
 
-This is a fork of [react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) by Software Mansion.
+Fork of [react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) by Software Mansion.
 
 ## License
 
