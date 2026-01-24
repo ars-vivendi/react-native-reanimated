@@ -11,20 +11,24 @@ import {
 import type {
   AnimatableValue,
   AnimationCallback,
+} from './commonTypes';
+import type {
   EventHandler,
   EventHandlerProcessed,
+} from './hook';
+import type {
   WithDecayConfig,
   WithSpringConfig,
   WithTimingConfig,
-} from './index';
+} from './animation';
 import {
   InterfaceOrientation,
   IOSReferenceFrame,
   KeyboardState,
-  reanimatedVersion,
   ReduceMotion,
   SensorType,
-} from './index';
+} from './commonTypes';
+import { jsVersion as reanimatedVersion } from './platform-specific/jsVersion';
 // Jest utilities - imported directly since they're not re-exported from index
 import {
   advanceAnimationByFrame,
@@ -33,9 +37,19 @@ import {
   setUpTests,
   withReanimatedTimer,
 } from './jestUtils';
-// These were removed from public API but mock still needs them
-import { Extrapolation } from './interpolation';
-import { ColorSpace } from './interpolateColor';
+
+// Mock Extrapolation enum (was in interpolation.ts - now deleted)
+enum Extrapolation {
+  IDENTITY = 'identity',
+  CLAMP = 'clamp',
+  EXTEND = 'extend',
+}
+
+// Mock ColorSpace enum (was in interpolateColor.ts - now deleted)
+enum ColorSpace {
+  RGB = 0,
+  HSV = 1,
+}
 
 // eslint-disable-next-line @typescript-eslint/no-empty-function
 const NOOP = () => {};
