@@ -319,38 +319,8 @@ class JSReanimated implements IReanimatedModule {
     );
   }
 
-  registerCSSTransition(
-    _shadowNodeWrapper: ShadowNodeWrapper,
-    _transitionConfig: NormalizedCSSTransitionConfig
-  ): void {
-    throw new ReanimatedError(
-      '`registerCSSTransition` is not available in JSReanimated.'
-    );
-  }
-
-  updateCSSTransition(
-    _viewTag: number,
-    _settingsUpdates: Partial<NormalizedCSSTransitionConfig>
-  ): void {
-    throw new ReanimatedError(
-      '`updateCSSTransition` is not available in JSReanimated.'
-    );
-  }
-
-  unregisterCSSTransition(_viewTag: number): void {
-    throw new ReanimatedError(
-      '`unregisterCSSTransition` is not available in JSReanimated.'
-    );
-  }
-
-  getSettledUpdates(): SettledUpdate[] {
-    throw new ReanimatedError(
-      '`getSettledUpdates` is not available in JSReanimated.'
-    );
-  }
-
   // ===========================================================================
-  // FORK: Global Animation Frame API (Essential for withAnimation())
+  // FORK: CSS Transitions - Web uses no-op as WebManager handles this
   // ===========================================================================
 
   registerCSSTransition(
@@ -367,6 +337,20 @@ class JSReanimated implements IReanimatedModule {
   ): void {
     // Web: Updates are handled by WebManager
   }
+
+  unregisterCSSTransition(_viewTag: number): void {
+    // Web: No-op
+  }
+
+  getSettledUpdates(): SettledUpdate[] {
+    throw new ReanimatedError(
+      '`getSettledUpdates` is not available in JSReanimated.'
+    );
+  }
+
+  // ===========================================================================
+  // FORK: Global Animation Frame API (Essential for withAnimation())
+  // ===========================================================================
 
   beginAnimationFrame(config: NormalizedAnimationConfig): void {
     // Import dynamically to avoid bundling issues on native

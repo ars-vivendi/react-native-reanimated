@@ -1962,7 +1962,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - RNReanimated (4.3.0-main):
+  - RNReanimated (4.2.1-a9.2):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1984,10 +1984,10 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-    - RNReanimated/reanimated (= 4.3.0-main)
+    - RNReanimated/reanimated (= 4.2.1-a9.2)
     - RNWorklets
     - Yoga
-  - RNReanimated/reanimated (4.3.0-main):
+  - RNReanimated/reanimated (4.2.1-a9.2):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2009,10 +2009,10 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-    - RNReanimated/reanimated/apple (= 4.3.0-main)
+    - RNReanimated/reanimated/apple (= 4.2.1-a9.2)
     - RNWorklets
     - Yoga
-  - RNReanimated/reanimated/apple (4.3.0-main):
+  - RNReanimated/reanimated/apple (4.2.1-a9.2):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2083,7 +2083,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - RNWorklets (0.8.0-main):
+  - RNWorklets (0.7.0-main):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2105,9 +2105,9 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-    - RNWorklets/worklets (= 0.8.0-main)
+    - RNWorklets/worklets (= 0.7.0-main)
     - Yoga
-  - RNWorklets/worklets (0.8.0-main):
+  - RNWorklets/worklets (0.7.0-main):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2129,9 +2129,9 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-    - RNWorklets/worklets/apple (= 0.8.0-main)
+    - RNWorklets/worklets/apple (= 0.7.0-main)
     - Yoga
-  - RNWorklets/worklets/apple (0.8.0-main):
+  - RNWorklets/worklets/apple (0.7.0-main):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2511,9 +2511,9 @@ SPEC CHECKSUMS:
   ReactCommon: 08810150b1206cc44aecf5f6ae19af32f29151a8
   ReactNativeDependencies: 71ce9c28beb282aa720ea7b46980fff9669f428a
   RNGestureHandler: 2914750df066d89bf9d8f48a10ad5f0051108ac3
-  RNReanimated: fb10950789991d6b5d850ced2a893d099176193b
+  RNReanimated: 0644ce06651f673002db6e18dc7121b319d44049
   RNScreens: d8d6f1792f6e7ac12b0190d33d8d390efc0c1845
-  RNWorklets: 29ba2c78653616d85a25d9390ba9010b64e97ec6
+  RNWorklets: f6131b4c130f008062fed113e5a6f1c36881d593
   Yoga: 5934998fbeaef7845dbf698f698518695ab4cd1a
 
 PODFILE CHECKSUM: 46592c0c7b480f29e8bfd05761290f003c531c5c

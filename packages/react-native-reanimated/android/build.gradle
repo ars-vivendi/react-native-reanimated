@@ -332,7 +332,12 @@ dependencies {
     implementation "androidx.core:core:1.6.0"
 
     implementation "com.facebook.react:react-android" // version substituted by RNGP
- 
+
+    // react-native-gesture-handler provides GestureHandlerStateManager interface
+    if (project != rootProject && rootProject.subprojects.find { it.name == "react-native-gesture-handler" }) {
+        compileOnly project(":react-native-gesture-handler")
+    }
+
     if (project == rootProject) {
         // This is needed for linting in Reanimated's repo.
     } else {

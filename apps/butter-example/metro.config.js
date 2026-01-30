@@ -1,7 +1,7 @@
 const { getDefaultConfig } = require('expo/metro-config');
 const {
   wrapWithReanimatedMetroConfig,
-} = require('react-native-reanimated/metro-config');
+} = require('@ars-vivendi/react-native-reanimated/metro-config');
 const { getMonorepoMetroOptions } = require('../../scripts/metro');
 const path = require('path');
 

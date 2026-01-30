@@ -5,8 +5,9 @@ import type { StyleProp } from 'react-native';
 import { Platform, StyleSheet } from 'react-native';
 
 import type { AnyComponent, AnyRecord, PlainStyle } from '../../common';
-import { IS_JEST, ReanimatedError, SHOULD_BE_USE_WEB, hasPropsBuilder, getPropsBuilder } from '../../common';
-import type { NativePropsBuilder } from '../../common/style/propsBuilder';
+import { IS_JEST, ReanimatedError, SHOULD_BE_USE_WEB } from '../../common';
+import type { StyleBuilder } from '../../common';
+import { hasStyleBuilder, getStyleBuilder } from '../../css/native/registry';
 import { LayoutAnimationType } from '../../commonTypes';
 import type {
   InternalHostInstance,
@@ -59,7 +60,7 @@ export default class AnimatedComponent<
   ChildComponent: AnyComponent;
 
   _transitionsManager?: TransitionsManager;
-  _styleBuilder: NativePropsBuilder | null = null;
+  _styleBuilder: StyleBuilder | null = null;
 
   _viewInfo?: ViewInfo;
   _animatedStyle: AnimatedStyle = {};
@@ -204,15 +205,15 @@ export default class AnimatedComponent<
       const viewName = viewInfo.viewName ?? 'RCTView';
       
       // Initialize style builder for normalizing styles (colors, transforms, etc.)
-      this._styleBuilder = hasPropsBuilder(viewName)
-        ? getPropsBuilder(viewName)
+      this._styleBuilder = hasStyleBuilder(viewName)
+        ? getStyleBuilder(viewName)
         : null;
       
       // IMPORTANT: Set initial props in StaticPropsRegistry BEFORE attaching transition
       // This establishes the baseline so that subsequent setViewStyle() calls can detect changes.
       // Without this, the first setViewStyle() won't trigger PropsObserver (no old props to compare).
       // Use cached _animatedStyle (already flattened by _updateStyles)
-      const normalizedStyle = this._styleBuilder?.build(this._animatedStyle as Record<string, unknown>);
+      const normalizedStyle = this._styleBuilder?.buildFrom(this._animatedStyle as Record<string, unknown>);
       if (normalizedStyle) {
         setViewStyle(viewInfo.viewTag as number, normalizedStyle);
       }
@@ -286,7 +287,7 @@ export default class AnimatedComponent<
     // Use cached _animatedStyle (already flattened by _updateStyles above)
     if (!SHOULD_BE_USE_WEB && this._viewInfo?.viewTag && this._styleBuilder) {
       const viewTag = this._viewInfo.viewTag as number;
-      const normalizedStyle = this._styleBuilder.build(this._animatedStyle as Record<string, unknown>);
+      const normalizedStyle = this._styleBuilder.buildFrom(this._animatedStyle as Record<string, unknown>);
       if (normalizedStyle) {
         setViewStyle(viewTag, normalizedStyle);
       }

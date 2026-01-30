@@ -9,7 +9,11 @@
     "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
     "moduleResolution": "bundler",
-    "lib": ["es6", "dom", "ES2021"],
+    "lib": [
+      "es6",
+      "dom",
+      "ES2021"
+    ],
     "esModuleInterop": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
@@ -17,8 +21,19 @@
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
-    "moduleSuffixes": [".native", ".ios", ".android", ""]
+    "moduleSuffixes": [
+      ".native",
+      ".ios",
+      ".android",
+      ""
+    ]
   },
-  "include": [".", "**/.*"],
-  "exclude": ["**/__generatedWorklets"]
+  "include": [
+    ".",
+    "**/.*"
+  ],
+  "exclude": [
+    "**/__generatedWorklets"
+  ],
+  "extends": "expo/tsconfig.base"
 }

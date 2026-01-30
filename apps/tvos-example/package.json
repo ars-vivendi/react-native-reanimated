@@ -13,9 +13,9 @@
     "type:check": "tsc --noEmit"
   },
   "dependencies": {
+    "@ars-vivendi/react-native-reanimated": "workspace:*",
     "react": "19.1.0",
     "react-native": "npm:react-native-tvos@0.81.1-1",
-    "react-native-reanimated": "workspace:*",
     "react-native-worklets": "workspace:*"
   },
   "devDependencies": {

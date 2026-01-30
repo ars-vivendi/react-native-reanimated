@@ -1,6 +1,6 @@
 {
   "name": "@ars-vivendi/react-native-reanimated",
-  "version": "4.2.1-butter.0",
+  "version": "4.2.1-a9.2",
   "description": "Global animation context fork of react-native-reanimated. Use withAnimation() for CSS-like transitions.",
   "keywords": [
     "react-native",
@@ -54,6 +54,7 @@
     "android/",
     "apple/",
     "RNReanimated.podspec",
+    "react-native.config.js",
     "scripts/reanimated_utils.rb",
     "scripts/validate-worklets-build.js",
     "scripts/validate-worklets-version.js",

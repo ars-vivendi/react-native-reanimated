@@ -230,6 +230,10 @@ See https://docs.swmansion.com/react-native-reanimated/docs/guides/troubleshooti
     this.#reanimatedModuleProxy.unregisterCSSAnimations(viewTag);
   }
 
+  // ===========================================================================
+  // FORK: CSS Transitions with global animation support
+  // ===========================================================================
+
   registerCSSTransition(
     shadowNodeWrapper: ShadowNodeWrapper,
     transitionConfig: NormalizedCSSTransitionConfig
@@ -258,23 +262,6 @@ See https://docs.swmansion.com/react-native-reanimated/docs/guides/troubleshooti
   // ===========================================================================
   // FORK: Global Animation Frame API (Essential for withAnimation())
   // ===========================================================================
-
-  registerCSSTransition(
-    shadowNodeWrapper: ShadowNodeWrapper,
-    transitionConfig: NormalizedCSSTransitionConfig
-  ) {
-    this.#reanimatedModuleProxy.registerCSSTransition(
-      shadowNodeWrapper,
-      transitionConfig
-    );
-  }
-
-  updateCSSTransition(
-    viewTag: number,
-    settingsUpdates: Partial<NormalizedCSSTransitionConfig>
-  ) {
-    this.#reanimatedModuleProxy.updateCSSTransition(viewTag, settingsUpdates);
-  }
 
   beginAnimationFrame(config: NormalizedAnimationConfig) {
     this.#reanimatedModuleProxy.beginAnimationFrame(config);
@@ -328,8 +315,6 @@ class DummyReanimatedModuleProxy implements ReanimatedModuleProxy {
   }
 
   // FORK: Global Animation Frame API - dummy implementations
-  registerCSSTransition(): void {}
-  updateCSSTransition(): void {}
   beginAnimationFrame(): void {}
   endAnimationFrame(): void {}
 }

@@ -93,7 +93,10 @@ folly::dynamic CSSTransition::run(
     const folly::dynamic &lastUpdateValue,
     const double timestamp,
     const std::optional<ButterAnimationManager::GlobalAnimationConfig> &globalConfig) {
-  const auto reversedProperties = styleInterpolator_.updateInterpolatedProperties(changedProps, lastUpdateValue);
+  // Get reversed properties before updating (4.2.1 API)
+  const auto reversedProperties = styleInterpolator_.getReversedPropertyNames(changedProps.newProps);
+  // Update interpolated properties (returns void in 4.2.1)
+  styleInterpolator_.updateInterpolatedProperties(changedProps, lastUpdateValue);
 
   // Butter Option C: Use global config directly if provided, otherwise use registered settings
   if (globalConfig.has_value()) {
